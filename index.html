@@ -1,51 +1,701 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prince Kumar Singh - Portfolio</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Portfolio of Prince Kumar Singh — CSE student at Narula Institute of Technology, GATE CSE 2028 aspirant, web developer and open-source contributor." />
+<link rel="icon" href="data:," />
+<title>Prince Kumar Singh — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
-header{padding:60px 20px;text-align:center;background:#1e293b}
-h1{margin:0;font-size:40px} .tag{color:#38bdf8;font-size:18px}
-section{max-width:800px;margin:30px auto;padding:0 20px}
-.card{background:#1e293b;border-radius:12px;padding:20px;margin:16px 0}
-a{color:#38bdf8;text-decoration:none} a:hover{text-decoration:underline}
-.badge{display:inline-block;background:#334155;padding:6px 12px;border-radius:20px;margin:4px}
-footer{text-align:center;padding:30px;color:#94a3b8}
+  :root{
+    --bg:#eef2ec;
+    --bg-2:#e3eadf;
+    --surface:#f8faf6;
+    --ink:#132018;
+    --muted:#55645a;
+    --line:#c9d4c6;
+    --accent:#0d7a4d;
+    --accent-ink:#ffffff;
+    --lime:#c9f16f;
+    --lime-ink:#1c2b12;
+    --code-bg:#12211a;
+    --code-ink:#dcead9;
+    --shadow:0 24px 60px rgba(19,32,24,.14);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1410;
+      --bg-2:#101c15;
+      --surface:#14211a;
+      --ink:#e9f2e8;
+      --muted:#a7b8aa;
+      --line:#2a3d30;
+      --accent:#c9f16f;
+      --accent-ink:#16240f;
+      --lime:#c9f16f;
+      --lime-ink:#16240f;
+      --code-bg:#08100c;
+      --code-ink:#dcead9;
+      --shadow:0 24px 60px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--lime);color:var(--lime-ink)}
+  a{color:inherit}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+  @media (max-width:560px){.wrap{width:calc(100% - 32px)}}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:-.02em;min-height:44px}
+  .brand-mark{
+    width:40px;height:40px;border-radius:12px;flex:none;
+    background:var(--ink);color:var(--lime);
+    display:grid;place-items:center;
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15px;
+  }
+  @media (prefers-color-scheme: dark){.brand-mark{background:var(--lime);color:var(--lime-ink)}}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;letter-spacing:.02em}
+  nav.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  nav.links a{
+    text-decoration:none;font-weight:600;font-size:15px;color:var(--muted);
+    padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;
+    transition:color .2s,background .2s;
+  }
+  nav.links a:hover{color:var(--ink);background:var(--bg-2)}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    min-height:48px;padding:12px 22px;border-radius:999px;
+    font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;
+    cursor:pointer;transition:transform .18s,background .18s,color .18s,border-color .18s;
+    font-family:inherit;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .btn-small{min-height:44px;padding:9px 18px;font-size:14px}
+  .btn svg{width:18px;height:18px;flex:none}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:72px 0 0;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .status{
+    display:inline-flex;align-items:center;gap:9px;
+    border:1px solid var(--line);background:var(--surface);
+    padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);
+  }
+  .status .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none;animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  h1{
+    margin:26px 0 0;
+    font-size:clamp(46px,7.2vw,88px);
+    line-height:.98;letter-spacing:-.035em;font-weight:900;
+  }
+  h1 .hl{
+    background:linear-gradient(transparent 62%,var(--lime) 62%,var(--lime) 94%,transparent 94%);
+    padding:0 .06em;
+  }
+  @media (prefers-color-scheme: dark){h1 .hl{color:var(--lime);background:none;padding:0}}
+  .role{
+    margin:22px 0 0;font-size:clamp(19px,2.4vw,24px);font-weight:600;letter-spacing:-.01em;
+  }
+  .role .sep{color:var(--accent);font-weight:800}
+  .intro{margin:16px 0 0;color:var(--muted);font-size:17.5px;max-width:56ch}
+  .intro strong{color:var(--ink)}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .chip{
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:500;
+    border:1px dashed var(--line);border-radius:999px;padding:7px 14px;color:var(--muted);
+    background:color-mix(in srgb,var(--surface) 60%,transparent);
+  }
+
+  .code-card{
+    background:var(--code-bg);color:var(--code-ink);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    overflow:hidden;transform:rotate(1.2deg);
+    transition:transform .35s ease;
+  }
+  .code-card:hover{transform:rotate(0deg)}
+  .code-head{
+    display:flex;align-items:center;gap:8px;
+    padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.09);
+    font-family:"JetBrains Mono",monospace;font-size:13px;color:#9db8a4;
+  }
+  .code-head .lights{display:flex;gap:7px;margin-right:8px}
+  .code-head .lights span{width:11px;height:11px;border-radius:50%}
+  .code-head .lights span:nth-child(1){background:#ff5f57}
+  .code-head .lights span:nth-child(2){background:#febc2e}
+  .code-head .lights span:nth-child(3){background:#28c840}
+  .code-card pre{
+    margin:0;padding:24px 26px 28px;
+    white-space:pre-wrap;word-break:break-word;
+    font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.85;
+  }
+  @media (max-width:560px){.code-card pre{padding:20px;font-size:13px}}
+  .tk-k{color:#c9f16f}.tk-s{color:#ffd479}.tk-p{color:#8fb8d8}.tk-c{color:#7d9684;font-style:italic}
+  .caret{display:inline-block;width:8px;height:17px;background:var(--lime);vertical-align:-3px;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* ---------- Marquee ---------- */
+  .marquee{
+    margin-top:72px;border-block:1px solid var(--line);
+    background:var(--surface);overflow:hidden;padding:14px 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  }
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scroll 30s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .marquee span{
+    font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:500;
+    padding:0 26px;white-space:nowrap;color:var(--muted);
+    display:inline-flex;align-items:center;gap:52px;
+  }
+  .marquee span::after{content:"✦";color:var(--accent);font-size:12px}
+
+  /* ---------- Sections ---------- */
+  section{padding:88px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+  .sec-num{font-family:"JetBrains Mono",monospace;color:var(--accent);font-weight:700;font-size:15px}
+  h2{margin:0;font-size:clamp(32px,4.4vw,48px);letter-spacing:-.03em;font-weight:900;line-height:1.05}
+  .sec-sub{color:var(--muted);max-width:64ch;margin:0 0 40px;font-size:16.5px}
+
+  /* Content is always visible — no scroll-triggered hiding. */
+  .reveal{opacity:1;transform:none}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+  .about-text p{margin:0 0 18px;font-size:17.5px;color:var(--muted)}
+  .about-text p strong{color:var(--ink)}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:8px}
+  .stat{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;
+  }
+  .stat b{display:block;font-size:34px;letter-spacing:-.03em;line-height:1;font-weight:900}
+  .stat b em{font-style:normal;color:var(--accent)}
+  .stat span{display:block;margin-top:8px;color:var(--muted);font-size:14px;font-weight:500}
+  .fact-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:8px 28px;
+  }
+  .fact{display:flex;justify-content:space-between;gap:24px;padding:17px 0;border-bottom:1px solid var(--line)}
+  .fact:last-child{border-bottom:none}
+  .fact dt{color:var(--muted);font-weight:600;font-size:14.5px;flex:none}
+  .fact dd{margin:0;font-weight:700;text-align:right;font-size:15px}
+
+  /* ---------- Skills ---------- */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+  .filter-btn{
+    min-height:44px;padding:10px 20px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line);background:var(--surface);color:var(--muted);
+    font-family:inherit;font-weight:700;font-size:14.5px;transition:all .2s;
+  }
+  .filter-btn:hover{color:var(--ink);border-color:var(--ink)}
+  .filter-btn[aria-pressed="true"]{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+  @media (prefers-color-scheme: dark){
+    .filter-btn[aria-pressed="true"]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+  }
+  .skill-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skill-group{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;transition:opacity .3s,transform .3s;
+  }
+  .skill-group.hide{display:none}
+  .skill-group h3{margin:0 0 6px;font-size:20px;letter-spacing:-.02em}
+  .skill-group .g-sub{margin:0 0 20px;color:var(--muted);font-size:14.5px}
+  .tags{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:0;padding:0}
+  .tags li{
+    font-weight:600;font-size:14px;padding:8px 15px;border-radius:999px;
+    background:var(--bg-2);border:1px solid var(--line);
+  }
+  .tags li.hot{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+
+  /* ---------- Projects ---------- */
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .project{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:32px;display:flex;flex-direction:column;gap:14px;
+    transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .project:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--accent)}
+  .project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .project-num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);font-weight:700}
+  .project-badge{
+    font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;letter-spacing:.04em;
+    background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--muted);
+    white-space:nowrap;
+  }
+  .project h3{margin:0;font-size:27px;letter-spacing:-.025em;line-height:1.15}
+  .project p{margin:0;color:var(--muted);font-size:15.5px;flex:1}
+  .project .tags li{font-size:12.5px;padding:6px 12px;font-family:"JetBrains Mono",monospace;font-weight:500}
+
+  /* ---------- Open source ---------- */
+  .oss-list{border-top:1px solid var(--line)}
+  .oss-row{
+    display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;
+    padding:26px 6px;border-bottom:1px solid var(--line);
+  }
+  .oss-state{
+    font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.05em;
+    padding:7px 14px;border-radius:999px;white-space:nowrap;
+  }
+  .oss-state.merged{background:var(--accent);color:var(--accent-ink)}
+  .oss-state.open{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+  .oss-row h3{margin:0;font-size:19px;letter-spacing:-.015em}
+  .oss-row h3 .mono{font-size:16.5px}
+  .oss-row p{margin:5px 0 0;color:var(--muted);font-size:15px;max-width:62ch}
+  .oss-arrow{font-size:22px;color:var(--muted)}
+
+  /* ---------- Goal banner ---------- */
+  .goal{
+    margin-top:88px;background:var(--code-bg);color:var(--code-ink);
+    border-radius:calc(var(--radius) + 8px);padding:52px;
+    display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;
+    overflow:hidden;position:relative;
+  }
+  .goal::after{
+    content:"2028";position:absolute;right:-10px;bottom:-58px;
+    font-size:210px;font-weight:900;letter-spacing:-.05em;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px rgba(201,241,111,.28);
+    pointer-events:none;
+  }
+  .goal h2{color:#f2f7ee}
+  .goal p{color:#b9ccb6;margin:16px 0 0;font-size:16.5px;max-width:52ch;position:relative;z-index:1}
+  .goal .mono-label{color:var(--lime);font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;letter-spacing:.08em}
+  .goal-side{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px}
+  .goal-side div{
+    border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 20px;
+    display:flex;justify-content:space-between;gap:18px;font-size:15px;
+    background:rgba(255,255,255,.04);
+  }
+  .goal-side span{color:#9db8a4}
+  .goal-side b{color:#f2f7ee;text-align:right}
+
+  /* ---------- Contact / footer ---------- */
+  .contact{padding:96px 0 40px;text-align:center}
+  .contact h2{font-size:clamp(38px,6vw,64px)}
+  .contact p{color:var(--muted);max-width:52ch;margin:18px auto 0;font-size:17px}
+  .contact-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .copy-note{margin-top:16px;font-size:14px;color:var(--accent);font-weight:600;min-height:22px}
+  footer{border-top:1px solid var(--line);padding:26px 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px;font-weight:500}
+  .foot a{color:var(--muted);text-decoration:none;padding:6px 2px}
+  .foot a:hover{color:var(--ink)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:940px){
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .code-card{transform:none;max-width:560px}
+    .about-grid{grid-template-columns:1fr;gap:36px}
+    .skill-groups{grid-template-columns:1fr}
+    .goal{grid-template-columns:1fr;padding:38px 30px}
+    .goal::after{font-size:150px;bottom:-42px}
+  }
+  @media (max-width:680px){
+    .hero{padding-top:44px}
+    section{padding-top:64px}
+    .projects{grid-template-columns:1fr}
+    .project{padding:26px}
+    nav.links{order:3;width:100%;margin-left:0}
+    nav.links a{padding:10px 11px;font-size:14.5px}
+    .oss-row{grid-template-columns:1fr;gap:10px;padding:22px 2px}
+    .oss-arrow{display:none}
+    .oss-state{justify-self:start}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat{padding:18px}
+    .stat b{font-size:28px}
+    .fact{flex-direction:column;gap:3px}
+    .fact dd{text-align:left}
+    .marquee{margin-top:52px}
+    .goal{margin-top:64px}
+  }
 </style>
 </head>
 <body>
+
 <header>
-<h1>Prince Kumar Singh</h1>
-<p class="tag">B.Tech CSE | GATE CSE 2028 Aspirant | Theory of Computation</p>
-<p>Narula Institute of Technology</p>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Prince Kumar Singh — home">
+      <span class="brand-mark">&lt;P/&gt;</span>
+      <span>Prince Kumar Singh<small>CSE · Narula Institute of Technology</small></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#open-source">Open Source</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
-<section>
-<h2>About</h2>
-<div class="card"><p>Computer Science student with strong theory knowledge in Theory of Computation, Algorithms, Operating Systems and Computer Networks. Preparing for GATE CSE 2028 with a top-rank goal. Active open source contributor.</p></div>
-<h2>Skills</h2>
-<div class="card">
-<span class="badge">Theory of Computation</span><span class="badge">Algorithms</span>
-<span class="badge">Operating Systems</span><span class="badge">Computer Networks</span>
-<span class="badge">DSA</span><span class="badge">Compiler Design</span>
-<span class="badge">Python</span><span class="badge">JavaScript</span><span class="badge">HTML/CSS</span>
-</div>
-<h2>Open Source</h2>
-<div class="card">
-<p><a href="https://github.com/caleb531/automata/pull/299">automata PR #299</a> - Fixed NFA.from_regex alphabet bug in a 415-star Theory of Computation library.</p>
-<p><a href="https://github.com/Avilash2001/octane/pull/105">octane PR #105</a> - Added pull request template.</p>
-</div>
-<h2>Projects</h2>
-<div class="card">
-<p><a href="https://github.com/Prince38901/First-using-muse">DFA Simulator</a> - Python simulator that checks whether a DFA accepts a string.</p>
-<p><a href="https://github.com/Prince38901/Campus-Hub">Campus-Hub</a> - Campus community hub project.</p>
-<p><a href="https://github.com/Prince38901/HabiTracker">HabiTracker</a> - Habit tracker web app.</p>
-<p><a href="https://github.com/Prince38901/Spotify-Clone">Spotify Clone</a> - Responsive Spotify web player UI clone.</p>
-</div>
-<h2>Contact</h2>
-<div class="card"><p>GitHub: <a href="https://github.com/Prince38901">github.com/Prince38901</a></p></div>
-</section>
-<footer>Built by Prince Kumar Singh</footer>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="status"><span class="dot" aria-hidden="true"></span>3rd semester · GATE CSE 2028 aspirant</span>
+        <h1>Prince<br />Kumar <span class="hl">Singh</span></h1>
+        <p class="role">CSE student <span class="sep">/</span> Web developer <span class="sep">/</span> Open-source contributor</p>
+        <p class="intro">
+          I study Computer Science at <strong>Narula Institute of Technology</strong> and build
+          small, working websites while preparing seriously for <strong>GATE CSE 2028</strong>.
+          Theory comes naturally to me — DSA, operating systems, networks, automata — and I
+          back it up by writing code and contributing to open source.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#projects">View my projects</a>
+          <a class="btn btn-ghost" href="https://github.com/Prince38901" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.77 1.06 0 2.12v3.15c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            github.com/Prince38901
+          </a>
+        </div>
+        <div class="hero-meta" aria-label="Quick facts">
+          <span class="chip">batch 2025–2029</span>
+          <span class="chip">DSA + core CS</span>
+          <span class="chip">building for the web</span>
+        </div>
+      </div>
+
+      <div class="code-card" aria-label="Profile summary in code form">
+        <div class="code-head">
+          <span class="lights" aria-hidden="true"><span></span><span></span><span></span></span>
+          prince.js
+        </div>
+        <pre><span class="tk-k">const</span> <span class="tk-p">prince</span> = {
+  name: <span class="tk-s">"Prince Kumar Singh"</span>,
+  college: <span class="tk-s">"Narula Institute of Technology"</span>,
+  branch: <span class="tk-s">"CSE"</span>, semester: <span class="tk-s">3</span>,
+  batch: <span class="tk-s">"2025–2029"</span>,
+  strengths: [<span class="tk-s">"DSA"</span>, <span class="tk-s">"OS"</span>, <span class="tk-s">"CN"</span>,
+              <span class="tk-s">"TOC"</span>, <span class="tk-s">"Compiler Design"</span>],
+  builds: <span class="tk-s">"small websites"</span>,
+  target: <span class="tk-s">"GATE CSE 2028 — top rank"</span>,
+  github: <span class="tk-s">"Prince38901"</span>
+};
+<span class="tk-c">// theory strong, code honest, still learning</span> <span class="caret" aria-hidden="true"></span></pre>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">01</span><h2>About me</h2></div>
+      <p class="sec-sub reveal">A second-year CSE student balancing two things seriously: a top rank in GATE CSE 2028, and becoming a software developer who actually ships.</p>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm <strong>Prince Kumar Singh</strong>, currently in my <strong>3rd semester of B.Tech CSE</strong>
+            at Narula Institute of Technology (batch 2025–2029). My first GATE attempt will be
+            <strong>GATE CSE 2028</strong>, and I'm preparing for it with a top rank in mind — studying
+            core subjects deeply rather than skimming them.
+          </p>
+          <p>
+            Concepts come to me well, and I can code too: I build <strong>small websites</strong>, practise
+            <strong>DSA</strong>, and contribute to <strong>open-source projects on GitHub</strong> — including a merged
+            pull request. Alongside GATE preparation, I'm also learning how the web really works
+            under the hood, including the basics of <strong>web security</strong>.
+          </p>
+          <div class="stats">
+            <div class="stat"><b>3<em>rd</em></b><span>Semester, B.Tech CSE</span></div>
+            <div class="stat"><b>2028</b><span>GATE CSE target year</span></div>
+            <div class="stat"><b>4</b><span>Projects on GitHub</span></div>
+            <div class="stat"><b>1<em>+</em></b><span>Merged open-source PR</span></div>
+          </div>
+        </div>
+
+        <dl class="fact-card reveal">
+          <div class="fact"><dt>Name</dt><dd>Prince Kumar Singh</dd></div>
+          <div class="fact"><dt>Institute</dt><dd>Narula Institute of Technology</dd></div>
+          <div class="fact"><dt>Branch</dt><dd>Computer Science &amp; Engineering</dd></div>
+          <div class="fact"><dt>Batch</dt><dd>2025 – 2029</dd></div>
+          <div class="fact"><dt>Current semester</dt><dd>3rd</dd></div>
+          <div class="fact"><dt>Focus</dt><dd>GATE CSE 2028 · Software development</dd></div>
+          <div class="fact"><dt>GitHub</dt><dd><a href="https://github.com/Prince38901" target="_blank" rel="noopener">@Prince38901</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">02</span><h2>Skills</h2></div>
+      <p class="sec-sub reveal">Honest list — what I study, what I build with, and what I'm learning next. No inflated bars, no fake percentages.</p>
+
+      <div class="filters reveal" role="group" aria-label="Filter skill groups">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="core" aria-pressed="false">Core CS</button>
+        <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web development</button>
+        <button class="filter-btn" type="button" data-filter="learning" aria-pressed="false">Currently learning</button>
+      </div>
+
+      <div class="skill-groups">
+        <article class="skill-group reveal" data-group="core">
+          <h3>Core Computer Science</h3>
+          <p class="g-sub">The theory backbone of my GATE preparation.</p>
+          <ul class="tags">
+            <li class="hot">Data Structures &amp; Algorithms</li>
+            <li>Operating Systems</li>
+            <li>Computer Networks</li>
+            <li>Theory of Computation</li>
+            <li>Compiler Design</li>
+            <li>Programming</li>
+          </ul>
+        </article>
+
+        <article class="skill-group reveal" data-group="web">
+          <h3>Web Development</h3>
+          <p class="g-sub">Building small, complete websites end to end.</p>
+          <ul class="tags">
+            <li class="hot">HTML</li>
+            <li class="hot">CSS</li>
+            <li class="hot">JavaScript</li>
+            <li>Responsive layouts</li>
+            <li>Git &amp; GitHub</li>
+            <li>Open-source workflow</li>
+          </ul>
+        </article>
+
+        <article class="skill-group reveal" data-group="learning">
+          <h3>Currently Learning</h3>
+          <p class="g-sub">Going deeper into how the web works — and how it breaks.</p>
+          <ul class="tags">
+            <li>Web security basics</li>
+            <li>HTTP, cookies &amp; sessions</li>
+            <li>SQL &amp; databases</li>
+            <li>XSS &amp; injection concepts</li>
+            <li>Access control (IDOR)</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">03</span><h2>Projects</h2></div>
+      <p class="sec-sub reveal">Things I've built to learn by doing. All of them live on my GitHub.</p>
+
+      <div class="projects">
+        <article class="project reveal">
+          <div class="project-top"><span class="project-num">/ 01</span><span class="project-badge">WEB APP</span></div>
+          <h3>Campus-Hub</h3>
+          <p>A campus-focused web project — one place for students to find what's happening around college instead of hunting through scattered notices and groups.</p>
+          <ul class="tags"><li>web</li><li>student life</li></ul>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top"><span class="project-num">/ 02</span><span class="project-badge">AI / ML</span></div>
+          <h3>Deepfake-detector</h3>
+          <p>Exploring how manipulated media can be spotted — a project around detecting deepfake content and understanding the signals that give it away.</p>
+          <ul class="tags"><li>detection</li><li>media</li></ul>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top"><span class="project-num">/ 03</span><span class="project-badge">PRODUCTIVITY</span></div>
+          <h3>HabiTracker</h3>
+          <p>A habit-tracking app for staying consistent — built around the simple idea that small daily actions, tracked honestly, compound over time.</p>
+          <ul class="tags"><li>habits</li><li>tracking</li></ul>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top"><span class="project-num">/ 04</span><span class="project-badge">UI CLONE</span></div>
+          <h3>Spotify-Clone</h3>
+          <p>A front-end clone of Spotify's interface — recreating a polished, real-world music UI to sharpen layout, styling and component skills.</p>
+          <ul class="tags"><li>frontend</li><li>ui</li></ul>
+        </article>
+      </div>
+
+      <p class="reveal" style="margin-top:30px">
+        <a class="btn btn-ghost btn-small" href="https://github.com/Prince38901" target="_blank" rel="noopener">See all repositories on GitHub →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Open source -->
+  <section id="open-source">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">04</span><h2>Open source</h2></div>
+      <p class="sec-sub reveal">Contributing to other people's projects taught me how real codebases, reviews and CI actually work.</p>
+
+      <div class="oss-list reveal">
+        <div class="oss-row">
+          <span class="oss-state merged">MERGED</span>
+          <div>
+            <h3><span class="mono">Avilash2001/octane</span> — pull request merged</h3>
+            <p>My fix was reviewed and merged into the project — my first merged open-source contribution.</p>
+          </div>
+          <span class="oss-arrow" aria-hidden="true">↗</span>
+        </div>
+        <div class="oss-row">
+          <span class="oss-state open">OPEN PR</span>
+          <div>
+            <h3><span class="mono">Avilash2001/octane</span> — another contribution in review</h3>
+            <p>A follow-up pull request with all CI checks passing, awaiting maintainer review.</p>
+          </div>
+          <span class="oss-arrow" aria-hidden="true">↗</span>
+        </div>
+        <div class="oss-row">
+          <span class="oss-state open">OPEN PR</span>
+          <div>
+            <h3><span class="mono">caleb531/automata</span> — theory meets code</h3>
+            <p>Contributing to a library about finite automata — right where my Theory of Computation interest and coding meet.</p>
+          </div>
+          <span class="oss-arrow" aria-hidden="true">↗</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Goal -->
+  <div class="wrap">
+    <div class="goal reveal">
+      <div>
+        <span class="mono-label">// THE BIG GOAL</span>
+        <h2 style="margin-top:14px">GATE CSE 2028,<br />aiming for a top rank.</h2>
+        <p>
+          GATE 2028 will be my first attempt, and I'm treating the next two years as a
+          marathon: deep theory, constant revision, and enough building on the side to
+          stay a developer — not just an exam candidate.
+        </p>
+      </div>
+      <div class="goal-side">
+        <div><span>Exam</span><b>GATE CSE 2028</b></div>
+        <div><span>Attempt</span><b>First</b></div>
+        <div><span>Core subjects</span><b>DSA · OS · CN · TOC · Compiler</b></div>
+        <div><span>Alongside</span><b>Web dev + open source</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="wrap reveal">
+      <span class="sec-num mono">05 — CONTACT</span>
+      <h2 style="margin-top:16px">Let's connect.</h2>
+      <p>
+        Want to talk about GATE preparation, a project, or an open-source issue?
+        The fastest way to reach me is through GitHub.
+      </p>
+      <div class="contact-cta">
+        <a class="btn btn-primary" href="https://github.com/Prince38901" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.77 1.06 0 2.12v3.15c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          @Prince38901 on GitHub
+        </a>
+        <button class="btn btn-ghost" type="button" id="copyBtn">Copy GitHub username</button>
+      </div>
+      <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> Prince Kumar Singh · Narula Institute of Technology</span>
+    <span><a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Marquee content (duplicated for a seamless loop) */
+  var items = ["Data Structures & Algorithms","Operating Systems","Computer Networks",
+               "Theory of Computation","Compiler Design","HTML · CSS · JavaScript",
+               "Open Source","Web Security Basics","GATE CSE 2028"];
+  var track = document.getElementById("marqueeTrack");
+  var html = "";
+  for (var r = 0; r < 2; r++) {
+    for (var i = 0; i < items.length; i++) html += "<span>" + items[i] + "</span>";
+  }
+  track.innerHTML = html;
+
+  /* Skill filter */
+  var buttons = document.querySelectorAll(".filter-btn");
+  var groups = document.querySelectorAll(".skill-group");
+  buttons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      buttons.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var f = btn.getAttribute("data-filter");
+      groups.forEach(function(g){
+        var show = (f === "all" || g.getAttribute("data-group") === f);
+        g.classList.toggle("hide", !show);
+        if (show) g.classList.add("in");
+      });
+    });
+  });
+
+  /* Scroll reveal */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* Copy GitHub username */
+  var copyBtn = document.getElementById("copyBtn");
+  var copyNote = document.getElementById("copyNote");
+  copyBtn.addEventListener("click", function(){
+    var done = function(){ copyNote.textContent = "Copied — Prince38901"; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText("Prince38901").then(done, function(){
+        copyNote.textContent = "Username: Prince38901";
+      });
+    } else {
+      copyNote.textContent = "Username: Prince38901";
+    }
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
